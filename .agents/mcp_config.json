@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "barm3": {
+      "command": "node",
+      "args": ["scripts/barm3-mcp.mjs"]
+    }
+  }
+}

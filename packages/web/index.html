@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BARM3</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='2' y='2' width='12' height='12' fill='%2380c71f'/><rect x='2' y='2' width='12' height='4' fill='%234c8a2e'/></svg>" />
+  </head>
+  <body>
+    <header id="topbar">
+      <div class="brand"><span class="logo"></span>BARM3</div>
+      <div id="project-info">Proje yok — Ajanın <code>new_model</code> çağırmasını bekliyor</div>
+      <div id="conn" class="conn off" title="Sunucu bağlantısı"><span></span><b>bağlanıyor</b></div>
+    </header>
+    <main>
+      <div id="viewport"></div>
+      <aside id="sidebar">
+        <h2>Ajanın adımları</h2>
+        <ol id="activity"></ol>
+        <section id="texture-panel">
+          <h2>Doku <span id="atlas-size"></span></h2>
+          <div class="atlas-wrap"><img id="atlas" alt="" /></div>
+        </section>
+      </aside>
+    </main>
+    <footer id="toolbar">
+      <div class="group" id="views">
+        <button data-view="front">Ön</button>
+        <button data-view="back">Arka</button>
+        <button data-view="left">Sol</button>
+        <button data-view="right">Sağ</button>
+        <button data-view="top">Üst</button>
+        <button data-view="iso">İzometrik</button>
+      </div>
+      <div class="group" id="anim-controls">
+        <select id="anim-select" title="Animasyon"></select>
+        <button id="anim-play" title="Oynat / durdur">▶</button>
+        <input type="range" id="anim-time" min="0" max="1" step="0.01" value="0" />
+        <span id="anim-label"></span>
+      </div>
+      <div class="group">
+        <label><input type="checkbox" id="opt-edges" checked /> Kenarlar</label>
+        <label><input type="checkbox" id="opt-grid" checked /> Izgara</label>
+        <label><input type="checkbox" id="opt-bones" /> Kemikler</label>
+        <label><input type="checkbox" id="opt-follow" checked /> Değişikliği takip et</label>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

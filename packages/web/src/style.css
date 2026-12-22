@@ -1,0 +1,228 @@
+:root {
+  --bg: #1b1d21;
+  --panel: #23262c;
+  --panel-2: #2b2f36;
+  --text: #e6e6e6;
+  --muted: #9aa0a8;
+  --accent: #80c71f;
+  --error: #ff6b6b;
+  --border: #353a42;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+body.headless #topbar,
+body.headless #sidebar,
+body.headless #toolbar {
+  display: none;
+}
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo {
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(var(--accent) 0 30%, #5e7c16 30% 100%);
+  image-rendering: pixelated;
+}
+#project-info {
+  flex: 1;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#project-info b {
+  color: var(--text);
+}
+.conn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+.conn span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--error);
+}
+.conn.on span {
+  background: var(--accent);
+}
+main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+#viewport {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+}
+#viewport canvas {
+  display: block;
+}
+#sidebar {
+  width: 340px;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#sidebar h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+#activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+#activity li {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+#activity li .tool {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--accent);
+  font-weight: 600;
+}
+#activity li.err .tool {
+  color: var(--error);
+}
+#activity li .time {
+  float: right;
+  color: var(--muted);
+  font-size: 11px;
+}
+#activity li .summary {
+  color: var(--muted);
+  word-break: break-word;
+}
+#activity li.fresh {
+  animation: fresh 1.2s ease-out;
+}
+@keyframes fresh {
+  from {
+    background: #3b4a26;
+  }
+}
+#toolbar {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+#toolbar .group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#toolbar button {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+#toolbar button:hover {
+  border-color: var(--accent);
+}
+#toolbar select {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  max-width: 180px;
+}
+#toolbar button:disabled,
+#toolbar input:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#anim-time {
+  width: 160px;
+  accent-color: var(--accent);
+}
+#anim-label {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 84px;
+}
+#toolbar label {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+}
+#texture-panel {
+  border-top: 1px solid var(--border);
+}
+#atlas-size {
+  float: right;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.atlas-wrap {
+  padding: 10px 12px;
+  max-height: 260px;
+  overflow: auto;
+  background: repeating-conic-gradient(#2e3238 0 25%, #272a30 0 50%) 0 0 / 12px 12px;
+}
+#atlas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+@media (max-width: 760px) {
+  main {
+    flex-direction: column;
+  }
+  #sidebar {
+    width: auto;
+    height: 35%;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}

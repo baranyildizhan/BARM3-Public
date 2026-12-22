@@ -1,0 +1,33 @@
+{
+  "name": "@barm3/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "barm3": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@barm3/shared": "0.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "three": "^0.186.0",
+    "ws": "^8.18.0",
+    "zod": "^4.1.0"
+  },
+  "optionalDependencies": {
+    "playwright-core": "^1.50.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.186.0",
+    "@types/ws": "^8.18.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3"
+  }
+}

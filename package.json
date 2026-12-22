@@ -1,0 +1,22 @@
+{
+  "name": "barm3",
+  "private": true,
+  "version": "0.1.0",
+  "description": "BARM3 - Yapay zekâ ajanlarının MCP üzerinden kullandığı, Blockbench benzeri Minecraft model editörü",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/web"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "npm run build -w @barm3/shared && npm run build -w @barm3/server && npm run build -w @barm3/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run build -w @barm3/shared && npm test -w @barm3/server",
+    "start": "node packages/server/dist/index.js",
+    "dev:web": "npm run dev -w @barm3/web"
+  }
+}
